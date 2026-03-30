@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Dashboard | MyLocalHelp</title>
+    <link rel="stylesheet" href="sty.css">
+    <link rel="stylesheet" href="dashcs.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-hands-helping"></i>
+                    <h2>MyLocalHelp</h2>
+                </div>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="user-details">
+                    <h4 id="userName">Vikram Singh</h4>
+                    <p>Agent - Sector 62</p>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="all-jobs">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>All Jobs</span>
+                </a>
+                <a href="#" class="nav-item" data-page="pending-jobs">
+                    <i class="fas fa-clock"></i>
+                    <span>Pending Jobs</span>
+                </a>
+                <a href="#" class="nav-item" data-page="workers">
+                    <i class="fas fa-tools"></i>
+                    <span>Workers</span>
+                </a>
+                <a href="#" class="nav-item" data-page="assign-job">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Assign Job</span>
+                </a>
+                <a href="#" class="nav-item" data-page="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="#" class="nav-item" data-page="profile">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+        
+        <div class="main-panel">
+            <header class="dashboard-header">
+                <div class="header-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search jobs, workers...">
+                </div>
+                <div class="header-actions">
+                    <div class="notification-badge">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">7</span>
+                    </div>
+                    <div class="header-profile">
+                        <img src="https://via.placeholder.com/40" alt="Profile">
+                    </div>
+                </div>
+            </header>
+            
+            <div class="content-area" id="contentArea">
+                <div class="page active" id="dashboard-page">
+                    <h1 class="page-title">Agent Dashboard - Sector 62</h1>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Jobs</h3>
+                                <p class="stat-number">156</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Pending</h3>
+                                <p class="stat-number">23</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Active Workers</h3>
+                                <p class="stat-number">45</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Completed</h3>
+                                <p class="stat-number">133</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <h2>Quick Actions</h2>
+                        <div class="action-buttons">
+                            <button class="action-btn">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>Assign New Job</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-user-check"></i>
+                                <span>Verify Worker</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-file-alt"></i>
+                                <span>Generate Report</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-section">
+                        <div class="section-header">
+                            <h2>Recent Pending Jobs</h2>
+                            <a href="#" class="view-all">View All</a>
+                        </div>
+                        
+                        <table class="jobs-table">
+                            <thead>
+                                <tr>
+                                    <th>Job ID</th>
+                                    <th>Customer</th>
+                                    <th>Service</th>
+                                    <th>Location</th>
+                                    <th>Budget</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#J12345</td>
+                                    <td>Rajesh Kumar</td>
+                                    <td>Plumbing</td>
+                                    <td>Sector 62</td>
+                                    <td>₹500</td>
+                                    <td><button class="btn-small">Assign</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#J12346</td>
+                                    <td>Priya Singh</td>
+                                    <td>AC Service</td>
+                                    <td>Sector 45</td>
+                                    <td>₹1200</td>
+                                    <td><button class="btn-small">Assign</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="recent-section">
+                        <div class="section-header">
+                            <h2>Available Workers</h2>
+                            <a href="#" class="view-all">View All</a>
+                        </div>
+                        
+                        <div class="workers-grid">
+                            <div class="worker-card">
+                                <h4>Ramesh Kumar</h4>
+                                <p>Electrician</p>
+                                <p class="rating">⭐ 4.8</p>
+                                <p>Available Now</p>
+                                <button class="btn-small">Assign Job</button>
+                            </div>
+                            
+                            <div class="worker-card">
+                                <h4>Suresh Yadav</h4>
+                                <p>Plumber</p>
+                                <p class="rating">⭐ 4.7</p>
+                                <p>Available in 2 hrs</p>
+                                <button class="btn-small">Assign Job</button>
+                            </div>
+                            
+                            <div class="worker-card">
+                                <h4>Mohan Singh</h4>
+                                <p>Carpenter</p>
+                                <p class="rating">⭐ 4.9</p>
+                                <p>Available Now</p>
+                                <button class="btn-small">Assign Job</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+
+                <div class="page" id="assign-job-page">
+                    <h1 class="page-title">Assign Job to Worker</h1>
+                    
+                    <div class="assign-job-container">
+                        <div class="job-details-section">
+                            <h2>Job Details</h2>
+                            <div class="job-details-card">
+                                <p><strong>Job ID:</strong> #J12345</p>
+                                <p><strong>Customer:</strong> Rajesh Kumar</p>
+                                <p><strong>Service:</strong> Plumbing Repair</p>
+                                <p><strong>Location:</strong> Sector 62, Noida</p>
+                                <p><strong>Budget:</strong> ₹500-800</p>
+                                <p><strong>Urgency:</strong> Urgent (Today 5 PM)</p>
+                                <p><strong>Description:</strong> Kitchen sink leaking from joint</p>
+                            </div>
+                        </div>
+                        
+                        <div class="worker-selection-section">
+                            <h2>Select Worker</h2>
+                            
+                            <div class="filter-group">
+                                <input type="text" placeholder="Search workers...">
+                                <select>
+                                    <option>Filter by skill</option>
+                                    <option>Plumber</option>
+                                    <option>Electrician</option>
+                                </select>
+                            </div>
+                            
+                            <div class="workers-list">
+                                <div class="worker-select-card">
+                                    <input type="radio" name="worker" id="worker1">
+                                    <label for="worker1">
+                                        <h4>Suresh Yadav</h4>
+                                        <p>Plumber - 5 years exp</p>
+                                        <p>⭐ 4.7 | 2 km away</p>
+                                    </label>
+                                </div>
+                                
+                                <div class="worker-select-card">
+                                    <input type="radio" name="worker" id="worker2">
+                                    <label for="worker2">
+                                        <h4>Ravi Kumar</h4>
+                                        <p>Plumber - 3 years exp</p>
+                                        <p>⭐ 4.5 | 1.5 km away</p>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-primary">Assign Job</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="dashscript.js"></script>
+</body>
+</html>

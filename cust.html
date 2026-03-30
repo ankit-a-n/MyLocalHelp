@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | MyLocalHelp</title>
+    <link rel="stylesheet" href="sty.css">
+    <link rel="stylesheet" href="dashcs.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-container">
+       
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-hands-helping"></i>
+                    <h2>MyLocalHelp</h2>
+                </div>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="user-details">
+                    <h4 id="userName">John Doe</h4>
+                    <p>Customer</p>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="post-work">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Post Work</span>
+                </a>
+                <a href="#" class="nav-item" data-page="my-requests">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>My Requests</span>
+                </a>
+                <a href="#" class="nav-item" data-page="active-jobs">
+                    <i class="fas fa-tasks"></i>
+                    <span>Active Jobs</span>
+                </a>
+                <a href="#" class="nav-item" data-page="completed">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Completed</span>
+                </a>
+                <a href="#" class="nav-item" data-page="payments">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payments</span>
+                </a>
+                <a href="#" class="nav-item" data-page="profile">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+        
+        
+        <div class="main-panel">
+            <header class="dashboard-header">
+                <div class="header-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search services...">
+                </div>
+                <div class="header-actions">
+                    <div class="notification-badge">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="header-profile">
+                        <img src="https://via.placeholder.com/40" alt="Profile">
+                    </div>
+                </div>
+            </header>
+            
+            <div class="content-area" id="contentArea">
+                
+                <div class="page active" id="dashboard-page">
+                    <h1 class="page-title">Dashboard</h1>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Active Jobs</h3>
+                                <p class="stat-number">2</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Pending</h3>
+                                <p class="stat-number">1</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Completed</h3>
+                                <p class="stat-number">12</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Rating</h3>
+                                <p class="stat-number">4.8</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-post">
+                        <h2>Need help quickly?</h2>
+                        <p>Post a work request and get responses from verified workers</p>
+                        <button class="btn-primary" id="quickPostBtn">
+                            <i class="fas fa-plus-circle"></i> Post Work Request
+                        </button>
+                    </div>
+                    
+                    <div class="recent-requests">
+                        <div class="section-header">
+                            <h2>Recent Requests</h2>
+                            <a href="#" class="view-all">View All</a>
+                        </div>
+                        
+                        <div class="requests-list">
+                            <div class="request-card">
+                                <div class="request-header">
+                                    <h3>Plumbing Repair</h3>
+                                    <span class="status pending">Pending</span>
+                                </div>
+                                <p class="request-desc">Kitchen sink leaking urgently</p>
+                                <div class="request-meta">
+                                    <span><i class="fas fa-map-marker-alt"></i> Sector 62, Noida</span>
+                                    <span><i class="fas fa-calendar"></i> Today, 5:00 PM</span>
+                                </div>
+                                <div class="request-footer">
+                                    <span class="budget">Budget: ₹500-800</span>
+                                    <button class="btn-small">View Details</button>
+                                </div>
+                            </div>
+                            
+                            <div class="request-card">
+                                <div class="request-header">
+                                    <h3>AC Service</h3>
+                                    <span class="status assigned">Assigned</span>
+                                </div>
+                                <p class="request-desc">Annual AC maintenance service</p>
+                                <div class="request-meta">
+                                    <span><i class="fas fa-map-marker-alt"></i> Sector 45, Noida</span>
+                                    <span><i class="fas fa-calendar"></i> Tomorrow, 10:00 AM</span>
+                                </div>
+                                <div class="request-footer">
+                                    <span class="budget">Budget: ₹1000-1500</span>
+                                    <button class="btn-small">View Worker</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="page" id="post-work-page">
+                    <h1 class="page-title">Post New Work Request</h1>
+                    
+                    <div class="form-container">
+                        <form id="postWorkForm">
+                            <div class="form-group">
+                                <label for="workTitle">
+                                    <i class="fas fa-heading"></i> Work Title
+                                </label>
+                                <input type="text" id="workTitle" placeholder="e.g., Plumbing repair, AC service" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="workCategory">
+                                        <i class="fas fa-tag"></i> Category
+                                    </label>
+                                    <select id="workCategory" required>
+                                        <option value="">Select Category</option>
+                                        <option value="plumbing">Plumbing</option>
+                                        <option value="electrical">Electrical</option>
+                                        <option value="carpentry">Carpentry</option>
+                                        <option value="ac">AC Repair</option>
+                                        <option value="cleaning">Cleaning</option>
+                                        <option value="painting">Painting</option>
+                                        <option value="moving">Moving/Shifting</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="workUrgency">
+                                        <i class="fas fa-clock"></i> Urgency
+                                    </label>
+                                    <select id="workUrgency" required>
+                                        <option value="normal">Normal (Within 3 days)</option>
+                                        <option value="urgent">Urgent (Within 24 hrs)</option>
+                                        <option value="emergency">Emergency (Within 2 hrs)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="workDescription">
+                                    <i class="fas fa-align-left"></i> Description
+                                </label>
+                                <textarea id="workDescription" rows="4" placeholder="Describe your work requirement in detail" required></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="workLocation">
+                                        <i class="fas fa-map-marker-alt"></i> Location
+                                    </label>
+                                    <input type="text" id="workLocation" placeholder="Enter your address" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="workBudget">
+                                        <i class="fas fa-rupee-sign"></i> Budget (₹)
+                                    </label>
+                                    <input type="text" id="workBudget" placeholder="e.g., 500-1000" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="preferredDate">
+                                    <i class="fas fa-calendar"></i> Preferred Date & Time
+                                </label>
+                                <input type="datetime-local" id="preferredDate" required>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" id="cancelPost">Cancel</button>
+                                <button type="submit" class="btn-primary">
+                                    <i class="fas fa-paper-plane"></i> Post Request
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="dashscript.js"></script>
+</body>
+</html>

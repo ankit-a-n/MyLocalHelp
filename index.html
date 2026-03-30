@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyLocalHelp | Get Work Done Locally</title>
+    <link rel="stylesheet" href="sty.css">
+    <link rel="stylesheet" href="sup.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1516156008625-3a9d6067fab5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.2;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-hands-helping"></i>
+                <h1>MyLocalHelp</h1>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="auth-buttons">
+                <button class="btn-login" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="login-popup" id="loginPopup">
+        <div class="popup-content">
+            <div class="popup-header">
+                <div class="logo-small">
+                    <i class="fas fa-hands-helping"></i>
+                    <h2>MyLocalHelp</h2>
+                </div>
+                <button class="close-btn" id="closePopup">&times;</button>
+            </div>
+            
+            <div class="popup-body">
+                <div id="loginRoleStep">
+                    <h3>Login as</h3>
+                    <p>Select your role to continue</p>
+                    
+                    <div class="login-role-options">
+                        <div class="login-role-option" data-role="customer">
+                            <div class="login-role-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h4>Customer</h4>
+                            <p>Looking for services</p>
+                        </div>
+                        
+                        <div class="login-role-option" data-role="worker">
+                            <div class="login-role-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <h4>Worker</h4>
+                            <p>Provide services</p>
+                        </div>
+                        
+                        <div class="login-role-option" data-role="agent">
+                            <div class="login-role-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <h4>Agent</h4>
+                            <p>Manage coordination</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="loginFormStep" style="display: none;">
+                    <h3 id="loginRoleTitle">Login as Customer</h3>
+                    <p>Enter your credentials</p>
+                    
+                    <form class="login-form" id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </label>
+                            <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="loginPassword">
+                                <i class="fas fa-lock"></i> Password
+                            </label>
+                            <div class="password-input">
+                                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                                <button type="button" class="show-password" id="showPasswordBtn">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-options">
+                            <label class="checkbox">
+                                <input type="checkbox" id="rememberMe">
+                                <span>Remember me</span>
+                            </label>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                    </form>
+                    
+                    <button class="back-to-role-btn" id="backToRoleBtn">
+                        <i class="fas fa-arrow-left"></i> Back to Role Selection
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="signup-popup" id="signupPopup"></div>
+
+    <main class="main-content">
+        <div class="hero-section">
+            <h2 class="hero-title">Connecting Local Communities with Skilled Professionals</h2>
+            <p class="hero-subtitle">Find help or work opportunities in your city or village</p>
+            
+            <div class="roles-intro">
+                <h3>Who are you?</h3>
+                <p>Select your role to get started</p>
+            </div>
+            
+            <div class="roles-container">
+                <div class="role-box">
+                    <div class="role-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h4>Customer</h4>
+                    <p>Looking for reliable help for home, vehicle, or other services</p>
+                    <ul class="role-list">
+                        <li><i class="fas fa-check"></i> Post work requests</li>
+                        <li><i class="fas fa-check"></i> Find verified workers</li>
+                        <li><i class="fas fa-check"></i> Track job progress</li>
+                    </ul>
+                    <button class="role-select-btn join-customer-btn">
+                        Join as Customer <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <div class="role-box">
+                    <div class="role-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h4>Worker</h4>
+                    <p>Skilled professional seeking work opportunities in your area</p>
+                    <ul class="role-list">
+                        <li><i class="fas fa-check"></i> Find local jobs</li>
+                        <li><i class="fas fa-check"></i> Set your rates</li>
+                        <li><i class="fas fa-check"></i> Build reputation</li>
+                    </ul>
+                    <button class="role-select-btn join-worker-btn">
+                        Join as Worker <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <div class="role-box">
+                    <div class="role-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h4>Agent</h4>
+                    <p>Manage and coordinate between customers and workers</p>
+                    <ul class="role-list">
+                        <li><i class="fas fa-check"></i> Assign jobs</li>
+                        <li><i class="fas fa-check"></i> Verify workers</li>
+                        <li><i class="fas fa-check"></i> Earn commission</li>
+                    </ul>
+                    <button class="role-select-btn join-agent-btn">
+                        Join as Agent <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="features-section">
+                <h3>Why Choose MyLocalHelp?</h3>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <h5>Verified Professionals</h5>
+                        <p>All workers are background checked and verified</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-bolt"></i>
+                        <h5>Quick Response</h5>
+                        <p>Get help within hours in your local area</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h5>Fair Pricing</h5>
+                        <p>Transparent pricing with no hidden charges</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-headset"></i>
+                        <h5>24/7 Support</h5>
+                        <p>Always available to help with your queries</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-hands-helping"></i>
+                <h4>MyLocalHelp</h4>
+                <p>Connecting communities since 2026</p>
+            </div>
+            
+            <div class="footer-links">
+                <div class="link-column">
+                    <h5>Company</h5>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                </div>
+                <div class="link-column">
+                    <h5>Support</h5>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Safety Tips</a>
+                </div>
+                <div class="link-column">
+                    <h5>Legal</h5>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 MyLocalHelp. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="sscript.js"></script>
+    <script src="spscript.js"></script>
+</body>
+</html>
